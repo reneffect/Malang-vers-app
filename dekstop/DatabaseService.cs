@@ -83,7 +83,7 @@ namespace dekstop
         public string MetodePembayaran { get; set; }
         public string PembayaranId { get; set; }
         public string PembayaranStatus { get; set; }
-        public string PembayaranReferensi { get; set; }
+        public string PembayaranAlasanPenolakan { get; set; }
         public DateTime? PembayaranTanggal { get; set; }
     }
 
@@ -124,7 +124,7 @@ namespace dekstop
         public decimal PembayaranJumlah { get; set; }
         public decimal TransaksiGrandtotal { get; set; }
         public string PembayaranStatus { get; set; }
-        public string PembayaranReferensi { get; set; }
+        public string PembayaranAlasanPenolakan { get; set; }
         public string TransaksiStatus { get; set; }
     }
 
@@ -469,10 +469,10 @@ namespace dekstop
                         const string insPay = @"
                             INSERT INTO [pembayaran] (
                                 [pembayaran_id], [transaksi_id], [pembayaran_metode],
-                                [pembayaran_tanggal], [pembayaran_referensi]
+                                [pembayaran_tanggal]
                             ) VALUES (
                                 @payId, @trxId, @metode,
-                                NULL, @ref
+                                NULL
                             )";
 
                         using (SqlCommand pCmd = new SqlCommand(insPay, conn, tx))
@@ -480,12 +480,6 @@ namespace dekstop
                             pCmd.Parameters.Add("@payId", SqlDbType.VarChar, 15).Value = pembayaranId;
                             pCmd.Parameters.Add("@trxId", SqlDbType.VarChar, 15).Value = transaksiId;
                             pCmd.Parameters.Add("@metode", SqlDbType.VarChar, 20).Value = "QRIS";
-
-                            string refText = string.IsNullOrWhiteSpace(customerPhone)
-                                ? null
-                                : ("WA: " + customerPhone.Trim());
-                            pCmd.Parameters.Add("@ref", SqlDbType.VarChar, 100).Value =
-                                string.IsNullOrWhiteSpace(refText) ? (object)DBNull.Value : refText;
 
                             pCmd.ExecuteNonQuery();
                         }
@@ -531,7 +525,7 @@ namespace dekstop
                         WHEN t.[transaksi_status] = 'Canceled' THEN 'Rejected'
                         ELSE 'Pending'
                     END AS [pembayaran_status],
-                    ISNULL(p.[pembayaran_referensi], '') AS [pembayaran_referensi],
+                    ISNULL(p.[pembayaran_alasan_penolakan], '') AS [pembayaran_alasan_penolakan],
                     p.[pembayaran_tanggal]
                 FROM [transaksi] t
                 INNER JOIN [pelanggan] c ON c.[pelanggan_id] = t.[pelanggan_id]
@@ -577,7 +571,7 @@ namespace dekstop
                             PembayaranId = r["pembayaran_id"] == DBNull.Value ? null : r["pembayaran_id"].ToString(),
                             MetodePembayaran = r["pembayaran_metode"].ToString(),
                             PembayaranStatus = r["pembayaran_status"].ToString(),
-                            PembayaranReferensi = r["pembayaran_referensi"].ToString(),
+                            PembayaranAlasanPenolakan = r["pembayaran_alasan_penolakan"].ToString(),
                             PembayaranTanggal = r["pembayaran_tanggal"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(r["pembayaran_tanggal"])
                         });
                     }
@@ -655,7 +649,7 @@ namespace dekstop
                         }
 
                         // Status pembayaran diturunkan dari transaksi_status.
-                        // pembayaran hanya menyimpan metode, tanggal, dan referensi.
+                        // pembayaran menyimpan metode, tanggal, dan alasan penolakan.
                         if (newStatus.Equals("Success", StringComparison.OrdinalIgnoreCase))
                         {
                             const string stampPayment = @"
@@ -683,7 +677,7 @@ namespace dekstop
         public static List<PembayaranModel> GetPayments(string keyword = "", string methodFilter = "")
         {
             var list = new List<PembayaranModel>();
-            const string sql = @"
+            const string paySql = @"
                 SELECT
                     p.[pembayaran_id],
                     p.[transaksi_id],
@@ -699,79 +693,101 @@ namespace dekstop
                         WHEN t.[transaksi_status] = 'Canceled' THEN 'Rejected'
                         ELSE 'Pending'
                     END AS [pembayaran_status],
-                    ISNULL(p.[pembayaran_referensi], '') AS [pembayaran_referensi],
-                    ISNULL((
-                        SELECT TOP 1 e.[ebook_id]
-                        FROM [transaksi_detail] td
-                        INNER JOIN [ebook] e ON e.[ebook_id] = td.[ebook_id]
-                        WHERE td.[transaksi_id] = t.[transaksi_id]
-                        ORDER BY td.[detail_id] ASC
-                    ), '-') AS [ebook_id],
-                    ISNULL((
-                        SELECT TOP 1 e.[ebook_status_akses]
-                        FROM [transaksi_detail] td
-                        INNER JOIN [ebook] e ON e.[ebook_id] = td.[ebook_id]
-                        WHERE td.[transaksi_id] = t.[transaksi_id]
-                        ORDER BY td.[detail_id] ASC
-                    ), '-') AS [ebook_status_akses],
-                    ISNULL(STUFF((
-                        SELECT CHAR(10) + e.[ebook_judul]
-                        FROM [transaksi_detail] td
-                        INNER JOIN [ebook] e ON e.[ebook_id] = td.[ebook_id]
-                        WHERE td.[transaksi_id] = t.[transaksi_id]
-                        ORDER BY td.[detail_id] ASC
-                        FOR XML PATH(''), TYPE
-                    ).value('.', 'nvarchar(max)'), 1, 1, ''), '-') AS [judul_ringkas]
+                    ISNULL(p.[pembayaran_alasan_penolakan], '') AS [pembayaran_alasan_penolakan]
                 FROM [pembayaran] p
                 INNER JOIN [transaksi] t ON t.[transaksi_id] = p.[transaksi_id]
                 INNER JOIN [pelanggan] c ON c.[pelanggan_id] = t.[pelanggan_id]
                 WHERE (@method = '' OR p.[pembayaran_metode] = @method)
-                  AND (@kw = '' OR p.[pembayaran_id] LIKE @likeKw OR p.[transaksi_id] LIKE @likeKw OR c.[pelanggan_nama] LIKE @likeKw OR ISNULL(p.[pembayaran_referensi], '') LIKE @likeKw OR EXISTS (
-                      SELECT 1 FROM [transaksi_detail] tdQ
-                      INNER JOIN [ebook] eQ ON eQ.[ebook_id] = tdQ.[ebook_id]
-                      WHERE tdQ.[transaksi_id] = t.[transaksi_id] AND eQ.[ebook_judul] LIKE @likeKw
-                  ))
                 ORDER BY ISNULL(p.[pembayaran_tanggal], t.[transaksi_tanggal]) DESC, p.[pembayaran_id] DESC";
 
-            using (SqlConnection conn = GetConnection())
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
-            {
-                string kw = (keyword ?? string.Empty).Trim();
-                string m = (methodFilter ?? string.Empty).Trim();
-                cmd.Parameters.Add("@kw", SqlDbType.VarChar, 100).Value = kw;
-                cmd.Parameters.Add("@likeKw", SqlDbType.VarChar, 110).Value = "%" + kw + "%";
-                cmd.Parameters.Add("@method", SqlDbType.VarChar, 20).Value = m;
+            const string detailSql = @"
+                SELECT td.[transaksi_id], e.[ebook_id], e.[ebook_status_akses], e.[ebook_judul]
+                FROM [transaksi_detail] td
+                INNER JOIN [ebook] e ON e.[ebook_id] = td.[ebook_id]
+                ORDER BY td.[detail_id] ASC";
 
+            string kw = (keyword ?? string.Empty).Trim();
+            string m = (methodFilter ?? string.Empty).Trim();
+
+            var firstEbookId = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var firstStatusAkses = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var titlesByTrx = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+
+            using (SqlConnection conn = GetConnection())
+            {
                 conn.Open();
-                using (SqlDataReader r = cmd.ExecuteReader())
+
+                using (SqlCommand dCmd = new SqlCommand(detailSql, conn))
+                using (SqlDataReader dr = dCmd.ExecuteReader())
                 {
-                    while (r.Read())
+                    while (dr.Read())
                     {
-                        list.Add(new PembayaranModel
+                        string trxId = dr["transaksi_id"].ToString();
+                        if (!firstEbookId.ContainsKey(trxId))
                         {
-                            PembayaranId = r["pembayaran_id"].ToString(),
-                            TransaksiId = r["transaksi_id"].ToString(),
-                            UserNama = r["user_nama"].ToString(),
-                            UserUsername = r["user_username"] == DBNull.Value ? string.Empty : r["user_username"].ToString(),
-                            TransaksiTanggal = Convert.ToDateTime(r["transaksi_tanggal"]),
-                            JudulRingkas = r["judul_ringkas"].ToString(),
-                            EbookId = r["ebook_id"].ToString(),
-                            EbookStatusAkses = r["ebook_status_akses"].ToString(),
-                            PembayaranMetode = r["pembayaran_metode"].ToString(),
-                            PembayaranTanggal = r["pembayaran_tanggal"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(r["pembayaran_tanggal"]),
-                            PembayaranJumlah = Convert.ToDecimal(r["transaksi_grandtotal"]),
-                            TransaksiGrandtotal = Convert.ToDecimal(r["transaksi_grandtotal"]),
-                            PembayaranStatus = r["pembayaran_status"].ToString(),
-                            PembayaranReferensi = r["pembayaran_referensi"].ToString(),
-                            TransaksiStatus = r["transaksi_status"].ToString()
-                        });
+                            firstEbookId[trxId] = dr["ebook_id"].ToString();
+                            firstStatusAkses[trxId] = dr["ebook_status_akses"].ToString();
+                        }
+
+                        if (!titlesByTrx.TryGetValue(trxId, out var titles))
+                        {
+                            titles = new List<string>();
+                            titlesByTrx[trxId] = titles;
+                        }
+                        titles.Add(dr["ebook_judul"].ToString());
+                    }
+                }
+
+                using (SqlCommand cmd = new SqlCommand(paySql, conn))
+                {
+                    cmd.Parameters.Add("@method", SqlDbType.VarChar, 20).Value = m;
+
+                    using (SqlDataReader r = cmd.ExecuteReader())
+                    {
+                        while (r.Read())
+                        {
+                            string trxId = r["transaksi_id"].ToString();
+                            string ebookId = firstEbookId.TryGetValue(trxId, out var eId) ? eId : "-";
+                            string statusAkses = firstStatusAkses.TryGetValue(trxId, out var sa) ? sa : "-";
+                            string judulRingkas = titlesByTrx.TryGetValue(trxId, out var titles) && titles.Count > 0
+                                ? string.Join("\n", titles)
+                                : "-";
+
+                            var model = new PembayaranModel
+                            {
+                                PembayaranId = r["pembayaran_id"].ToString(),
+                                TransaksiId = trxId,
+                                UserNama = r["user_nama"].ToString(),
+                                UserUsername = r["user_username"] == DBNull.Value ? string.Empty : r["user_username"].ToString(),
+                                TransaksiTanggal = Convert.ToDateTime(r["transaksi_tanggal"]),
+                                JudulRingkas = judulRingkas,
+                                EbookId = ebookId,
+                                EbookStatusAkses = statusAkses,
+                                PembayaranMetode = r["pembayaran_metode"].ToString(),
+                                PembayaranTanggal = r["pembayaran_tanggal"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(r["pembayaran_tanggal"]),
+                                PembayaranJumlah = Convert.ToDecimal(r["transaksi_grandtotal"]),
+                                TransaksiGrandtotal = Convert.ToDecimal(r["transaksi_grandtotal"]),
+                                PembayaranStatus = r["pembayaran_status"].ToString(),
+                                PembayaranAlasanPenolakan = r["pembayaran_alasan_penolakan"].ToString(),
+                                TransaksiStatus = r["transaksi_status"].ToString()
+                            };
+
+                            if (string.IsNullOrEmpty(kw) ||
+                                model.PembayaranId.IndexOf(kw, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                model.TransaksiId.IndexOf(kw, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                model.UserNama.IndexOf(kw, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                model.JudulRingkas.IndexOf(kw, StringComparison.OrdinalIgnoreCase) >= 0)
+                            {
+                                list.Add(model);
+                            }
+                        }
                     }
                 }
             }
             return list;
         }
 
-        public static void VerifyPayment(string pembayaranId, string transaksiId, bool approve, string auditNoteOrReason)
+        public static void VerifyPayment(string pembayaranId, string transaksiId, bool approve, string rejectionReason = "")
         {
             using (SqlConnection conn = GetConnection())
             {
@@ -797,19 +813,18 @@ namespace dekstop
                                 throw new InvalidOperationException("Transaksi ini sudah diproses atau tidak lagi menunggu verifikasi. Muat ulang daftar pembayaran.");
                         }
 
-                        // pembayaran_tanggal dan pembayaran_referensi tetap merupakan metadata pembayaran.
+                        // pembayaran_tanggal dan pembayaran_alasan_penolakan merupakan metadata pembayaran.
                         const string updPay = @"
                             UPDATE [pembayaran]
                             SET [pembayaran_tanggal] = ISNULL([pembayaran_tanggal], SYSDATETIME()),
-                                [pembayaran_referensi] = CASE
-                                    WHEN @note <> '' AND ISNULL([pembayaran_referensi], '') = '' THEN LEFT(@note, 100)
-                                    ELSE [pembayaran_referensi]
-                                END
+                                [pembayaran_alasan_penolakan] = @reason
                             WHERE [pembayaran_id] = @payId
                               AND [transaksi_id] = @trxId";
                         using (SqlCommand pCmd = new SqlCommand(updPay, conn, tx))
                         {
-                            pCmd.Parameters.Add("@note", SqlDbType.VarChar, 100).Value = (auditNoteOrReason ?? string.Empty).Trim();
+                            string cleanReason = approve ? null : (rejectionReason ?? string.Empty).Trim();
+                            pCmd.Parameters.Add("@reason", SqlDbType.VarChar, -1).Value =
+                                string.IsNullOrWhiteSpace(cleanReason) ? (object)DBNull.Value : cleanReason;
                             pCmd.Parameters.Add("@payId", SqlDbType.VarChar, 15).Value = pembayaranId;
                             pCmd.Parameters.Add("@trxId", SqlDbType.VarChar, 15).Value = transaksiId;
                             pCmd.ExecuteNonQuery();

@@ -15,6 +15,7 @@ namespace dekstop
         public ReceiptsControl()
         {
             InitializeComponent();
+            countBadgeLabel.Left = titleLabel.Right + 12;
             searchReceiptBox.Text = string.Empty;
 
             firstPageBtn.Click += (_, __) => { currentPage = 1; RenderPage(); };
@@ -76,6 +77,7 @@ namespace dekstop
             }
 
             countBadgeLabel.Text = $"{totalRecords} Selesai";
+            countBadgeLabel.Left = titleLabel.Right + 12;
             pageNumberLabel.Text = $"Halaman {currentPage} / {totalPages}";
             int fromNum = totalRecords == 0 ? 0 : startIdx + 1;
             int toNum = startIdx + pageItems.Count;

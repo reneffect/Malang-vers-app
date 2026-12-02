@@ -103,9 +103,9 @@
             this.countBadgeLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(231)))), ((int)(((byte)(255)))));
             this.countBadgeLabel.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.countBadgeLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.countBadgeLabel.Location = new System.Drawing.Point(254, 13);
+            this.countBadgeLabel.Location = new System.Drawing.Point(340, 13);
             this.countBadgeLabel.Name = "countBadgeLabel";
-            this.countBadgeLabel.Size = new System.Drawing.Size(74, 20);
+            this.countBadgeLabel.Size = new System.Drawing.Size(84, 20);
             this.countBadgeLabel.TabIndex = 1;
             this.countBadgeLabel.Text = "128 Selesai";
             this.countBadgeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -117,9 +117,10 @@
             this.titleLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
             this.titleLabel.Location = new System.Drawing.Point(14, 14);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(234, 17);
+            this.titleLabel.Size = new System.Drawing.Size(280, 17);
             this.titleLabel.TabIndex = 0;
             this.titleLabel.Text = "List of Receipts & Payment Archives";
+            this.titleLabel.UseMnemonic = false;
             // 
             // bodyPanel
             // 
@@ -307,14 +308,15 @@
             // pageNumberLabel
             // 
             this.pageNumberLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pageNumberLabel.AutoSize = true;
+            this.pageNumberLabel.AutoSize = false;
             this.pageNumberLabel.Font = new System.Drawing.Font("Georgia", 8F, System.Drawing.FontStyle.Bold);
             this.pageNumberLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.pageNumberLabel.Location = new System.Drawing.Point(962, 10);
+            this.pageNumberLabel.Location = new System.Drawing.Point(926, 6);
             this.pageNumberLabel.Name = "pageNumberLabel";
-            this.pageNumberLabel.Size = new System.Drawing.Size(84, 14);
+            this.pageNumberLabel.Size = new System.Drawing.Size(120, 22);
             this.pageNumberLabel.TabIndex = 3;
             this.pageNumberLabel.Text = "Halaman 1 / 26";
+            this.pageNumberLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // prevPageBtn
             // 
@@ -322,7 +324,7 @@
             this.prevPageBtn.BackColor = System.Drawing.Color.White;
             this.prevPageBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.prevPageBtn.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.prevPageBtn.Location = new System.Drawing.Point(932, 6);
+            this.prevPageBtn.Location = new System.Drawing.Point(898, 6);
             this.prevPageBtn.Name = "prevPageBtn";
             this.prevPageBtn.Size = new System.Drawing.Size(24, 22);
             this.prevPageBtn.TabIndex = 2;
@@ -335,7 +337,7 @@
             this.firstPageBtn.BackColor = System.Drawing.Color.White;
             this.firstPageBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.firstPageBtn.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.firstPageBtn.Location = new System.Drawing.Point(904, 6);
+            this.firstPageBtn.Location = new System.Drawing.Point(870, 6);
             this.firstPageBtn.Name = "firstPageBtn";
             this.firstPageBtn.Size = new System.Drawing.Size(24, 22);
             this.firstPageBtn.TabIndex = 1;

@@ -15,7 +15,7 @@ namespace dekstop
         private PembayaranModel selectedPayment;
         private int currentPage = 1;
         private const int PageSize = 8;
-        private const string SearchPlaceholder = "Cari ID Referensi / Nama / Produk...";
+        private const string SearchPlaceholder = "Cari ID Transaksi / Nama / Produk...";
         private static readonly CultureInfo IdCulture = new CultureInfo("id-ID");
 
         public QRISTransactionControl()
@@ -41,7 +41,7 @@ namespace dekstop
         {
             dtQris = new DataTable();
             dtQris.Columns.Add("Pilih", typeof(bool));
-            dtQris.Columns.Add("ID REFERENSI", typeof(string));
+            dtQris.Columns.Add("ID TRANSAKSI", typeof(string));
             dtQris.Columns.Add("NAMA PENGGUNA", typeof(string));
             dtQris.Columns.Add("ITEM / PRODUK", typeof(string));
             dtQris.Columns.Add("NOMINAL (RP)", typeof(string));
@@ -55,7 +55,7 @@ namespace dekstop
 
             dgvQris.Columns["Pilih"].HeaderText = "";
             dgvQris.Columns["Pilih"].FillWeight = 24;
-            dgvQris.Columns["ID REFERENSI"].FillWeight = 78;
+            dgvQris.Columns["ID TRANSAKSI"].FillWeight = 78;
             dgvQris.Columns["NAMA PENGGUNA"].FillWeight = 86;
             dgvQris.Columns["ITEM / PRODUK"].FillWeight = 112;
             dgvQris.Columns["NOMINAL (RP)"].FillWeight = 66;
@@ -217,7 +217,7 @@ namespace dekstop
             if (isSelectedRow)
                 e.CellStyle.BackColor = Color.FromArgb(239, 246, 255);
 
-            if (colName == "ID REFERENSI")
+            if (colName == "ID TRANSAKSI")
             {
                 e.CellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
                 e.CellStyle.ForeColor = isSelectedRow ? Color.FromArgb(37, 99, 235) : Color.FromArgb(51, 65, 85);
@@ -319,7 +319,9 @@ namespace dekstop
                 lblBannerTitle.ForeColor = Color.FromArgb(185, 28, 28);
                 lblBannerTitle.Text = "TRANSAKSI GAGAL / DITOLAK";
                 lblBannerSubtitle.ForeColor = Color.FromArgb(220, 38, 38);
-                lblBannerSubtitle.Text = "Pembayaran dibatalkan atau gagal diverifikasi";
+                lblBannerSubtitle.Text = string.IsNullOrWhiteSpace(p.PembayaranAlasanPenolakan)
+                    ? "Pembayaran dibatalkan atau gagal diverifikasi"
+                    : ("Alasan Penolakan: " + p.PembayaranAlasanPenolakan);
 
                 lblSettlementVal.ForeColor = Color.FromArgb(185, 28, 28);
                 lblSettlementVal.Text = "Tidak Diproses (Transaksi Ditolak)";
@@ -335,7 +337,7 @@ namespace dekstop
             lblAcquirerVal.Text = "Bank Indonesia / Netzme / ASPI";
             lblTerminalVal.Text = "MLG-QRIS-001";
             lblRrnVal.Text = rrnNumeric;
-            lblNoRefVal.Text = string.IsNullOrWhiteSpace(p.PembayaranReferensi) ? p.TransaksiId : p.PembayaranReferensi;
+            lblNoRefVal.Text = string.IsNullOrWhiteSpace(p.PembayaranId) ? p.TransaksiId : p.PembayaranId;
 
             DateTime trxTime = p.PembayaranTanggal ?? p.TransaksiTanggal;
             lblWaktuTrxVal.Text = trxTime.ToString("dd MMMM yyyy, HH:mm:ss 'WIB'", IdCulture);

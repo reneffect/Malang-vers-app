@@ -116,7 +116,7 @@
             this.bannerInfoLabel.Name = "bannerInfoLabel";
             this.bannerInfoLabel.Size = new System.Drawing.Size(575, 20);
             this.bannerInfoLabel.TabIndex = 0;
-            this.bannerInfoLabel.Text = "ⓘ  Periksa kesesuaian nominal transfer, nama pengirim, dan nomor referensi bank sebelum menyetujui.";
+            this.bannerInfoLabel.Text = "ⓘ  Periksa kesesuaian nominal transfer dan nama pengirim sebelum menyetujui pembayaran.";
             // 
             // splitLayout
             // 

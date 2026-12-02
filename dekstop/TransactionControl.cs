@@ -518,11 +518,7 @@ namespace dekstop
 
         private void AddOrderRow(string no, TransaksiSummaryModel trx, string date, string price)
         {
-            string titleInfo = string.IsNullOrWhiteSpace(trx.UserNama)
-                ? trx.JudulRingkas
-                : $"{trx.JudulRingkas} ({trx.UserNama})";
-
-            int idx = orderGrid.Rows.Add(no, trx.TransaksiId, titleInfo, date, price, trx.TransaksiStatus, "👁 Lihat Detail");
+            int idx = orderGrid.Rows.Add(no, trx.TransaksiId, trx.JudulRingkas, date, price, trx.TransaksiStatus, "👁 Lihat Detail");
             DataGridViewRow row = orderGrid.Rows[idx];
             row.Tag = trx;
             row.Cells[0].Style.Alignment = DataGridViewContentAlignment.MiddleCenter;

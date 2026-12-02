@@ -47,8 +47,7 @@ namespace dekstop
                     TransaksiDiskon = 0m,
                     TransaksiGrandtotal = 85000m,
                     TransaksiStatus = "Success",
-                    MetodePembayaran = "QRIS",
-                    PembayaranReferensi = "QRIS-MV-0988129031"
+                    MetodePembayaran = "QRIS"
                 };
                 currentItems = new List<TransaksiDetailItemModel>
                 {
@@ -257,7 +256,7 @@ namespace dekstop
                 DateTime payTime = currentTrx?.PembayaranTanggal ?? currentTrx?.TransaksiTanggal ?? DateTime.Now;
                 string kasirName = string.IsNullOrWhiteSpace(UserSession.Nama) ? "Kasir POS" : UserSession.Nama;
                 string customerName = string.IsNullOrWhiteSpace(currentTrx?.UserNama) ? "Pelanggan Umum" : currentTrx.UserNama;
-                string contactInfo = ExtractContactInfo(currentTrx?.PembayaranReferensi);
+                string contactInfo = "-";
 
                 DrawKeyValueRow(g, padX, contentW, ref y, "No. Kwitansi", kwtCode, rowLabelFont, rowBoldFont, bodyBrush, darkBrush, leftFmt, rightFmt);
                 DrawKeyValueRow(g, padX, contentW, ref y, "ID Transaksi", trxCode, rowLabelFont, rowLabelFont, bodyBrush, bodyBrush, leftFmt, rightFmt);
@@ -454,11 +453,6 @@ namespace dekstop
         private static string BuildPaymentReference(TransaksiSummaryModel trx)
         {
             if (trx == null) return "QRIS-MV-0001";
-            if (!string.IsNullOrWhiteSpace(trx.PembayaranReferensi) &&
-                !trx.PembayaranReferensi.StartsWith("WA:", StringComparison.OrdinalIgnoreCase))
-            {
-                return trx.PembayaranReferensi;
-            }
             string num = new string((trx.TransaksiId ?? "0891").Where(char.IsDigit).ToArray());
             if (string.IsNullOrEmpty(num)) num = "0891";
             return $"QRIS-MV-{num.PadLeft(8, '0')}";

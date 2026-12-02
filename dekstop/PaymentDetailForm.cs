@@ -55,6 +55,10 @@ namespace dekstop
                 statusPillLabel.Text = "Status: Ditolak";
                 statusPillLabel.BackColor = Color.FromArgb(254, 226, 226);
                 statusPillLabel.ForeColor = Color.FromArgb(185, 28, 28);
+                if (!string.IsNullOrWhiteSpace(payment?.PembayaranAlasanPenolakan))
+                {
+                    bannerInfoLabel.Text = "Alasan Penolakan: " + payment.PembayaranAlasanPenolakan;
+                }
             }
             else
             {
@@ -122,7 +126,8 @@ namespace dekstop
 
             try
             {
-                DatabaseService.VerifyPayment(payment.PembayaranId, payment.TransaksiId, true, payment.PembayaranReferensi ?? string.Empty);
+                DatabaseService.VerifyPayment(payment.PembayaranId, payment.TransaksiId, true);
+                payment.PembayaranAlasanPenolakan = null;
                 CompleteReview("Verified", "Success");
             }
             catch (Exception ex)
@@ -148,6 +153,7 @@ namespace dekstop
                     try
                     {
                         DatabaseService.VerifyPayment(payment.PembayaranId, payment.TransaksiId, false, reason.Reason);
+                        payment.PembayaranAlasanPenolakan = reason.Reason;
                         CompleteReview("Rejected", "Canceled");
                     }
                     catch (Exception ex)

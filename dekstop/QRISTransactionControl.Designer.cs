@@ -391,7 +391,7 @@ namespace dekstop
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.Size = new System.Drawing.Size(319, 27);
             this.txtSearch.TabIndex = 0;
-            this.txtSearch.Text = "Cari ID Referensi / Nama / Produk...";
+            this.txtSearch.Text = "Cari ID Transaksi / Nama / Produk...";
             this.txtSearch.Enter += new System.EventHandler(this.txtSearch_Enter);
             this.txtSearch.Leave += new System.EventHandler(this.txtSearch_Leave);
             // 
@@ -810,7 +810,7 @@ namespace dekstop
             this.lblNoRefCap.Name = "lblNoRefCap";
             this.lblNoRefCap.Size = new System.Drawing.Size(90, 17);
             this.lblNoRefCap.TabIndex = 10;
-            this.lblNoRefCap.Text = "No. Referensi:";
+            this.lblNoRefCap.Text = "ID Pembayaran:";
             // 
             // lblNoRefVal
             // 

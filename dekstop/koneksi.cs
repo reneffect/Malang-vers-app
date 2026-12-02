@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +8,6 @@ namespace dekstop
 {
     internal class koneksi
     {
-        public static string conn = "Data Source=LAPTOP-D88QTHFF; Initial Catalog=kasir; Integrated Security=True";
+        public static string conn = "Data Source=localhost; Initial Catalog=kasir; Integrated Security=True";
     }
 }
