@@ -402,7 +402,7 @@ namespace dekstop
             // colOrderId
             // 
             this.colOrderId.FillWeight = 95F;
-            this.colOrderId.HeaderText = "ID Pesanan ↓";
+            this.colOrderId.HeaderText = "ID Pesanan ↑";
             this.colOrderId.MinimumWidth = 6;
             this.colOrderId.Name = "colOrderId";
             this.colOrderId.ReadOnly = true;

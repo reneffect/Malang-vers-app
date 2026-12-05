@@ -91,7 +91,9 @@ namespace dekstop
 
         private void AddReceiptRow(string no, string kwt, TransaksiSummaryModel trx, string date, string total, string status, string actionLabel, bool highlight)
         {
-            int idx = receiptsGrid.Rows.Add(no, kwt, trx.TransaksiId, trx.JudulRingkas, date, total, status, actionLabel, "🖨");
+            string judulDisplay = string.Join(", ", (trx.JudulRingkas ?? "-")
+                .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries));
+            int idx = receiptsGrid.Rows.Add(no, kwt, trx.TransaksiId, judulDisplay, date, total, status, actionLabel, "🖨");
             DataGridViewRow row = receiptsGrid.Rows[idx];
             row.Tag = trx;
             row.Cells[1].Style.Font = new Font("Georgia", 8.25F, FontStyle.Bold);

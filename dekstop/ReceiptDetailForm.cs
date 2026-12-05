@@ -41,6 +41,7 @@ namespace dekstop
                 {
                     TransaksiId = "ORD-2026-0891",
                     UserNama = "Bagus Wicaksono",
+                    PelangganNoWhatsapp = "081234567890",
                     TransaksiTanggal = DateTime.Now,
                     PembayaranTanggal = DateTime.Now,
                     TransaksiTotal = 85000m,
@@ -256,7 +257,9 @@ namespace dekstop
                 DateTime payTime = currentTrx?.PembayaranTanggal ?? currentTrx?.TransaksiTanggal ?? DateTime.Now;
                 string kasirName = string.IsNullOrWhiteSpace(UserSession.Nama) ? "Kasir POS" : UserSession.Nama;
                 string customerName = string.IsNullOrWhiteSpace(currentTrx?.UserNama) ? "Pelanggan Umum" : currentTrx.UserNama;
-                string contactInfo = "-";
+                string contactInfo = string.IsNullOrWhiteSpace(currentTrx?.PelangganNoWhatsapp)
+                    ? "-"
+                    : currentTrx.PelangganNoWhatsapp.Trim();
 
                 DrawKeyValueRow(g, padX, contentW, ref y, "No. Kwitansi", kwtCode, rowLabelFont, rowBoldFont, bodyBrush, darkBrush, leftFmt, rightFmt);
                 DrawKeyValueRow(g, padX, contentW, ref y, "ID Transaksi", trxCode, rowLabelFont, rowLabelFont, bodyBrush, bodyBrush, leftFmt, rightFmt);

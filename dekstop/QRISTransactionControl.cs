@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -17,6 +17,9 @@ namespace dekstop
         private const int PageSize = 8;
         private const string SearchPlaceholder = "Cari ID Transaksi / Nama / Produk...";
         private static readonly CultureInfo IdCulture = new CultureInfo("id-ID");
+        private static readonly Font BoldCellFont = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+        private static readonly Font StatusCellFont = new Font("Segoe UI", 7.8F, FontStyle.Bold);
+        private static readonly Font ActionCellFont = new Font("Segoe UI", 8F, FontStyle.Bold);
 
         public QRISTransactionControl()
         {
@@ -66,6 +69,11 @@ namespace dekstop
             dgvQris.Columns["NOMINAL (RP)"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             dgvQris.Columns["STATUS"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvQris.Columns["AKSI"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+
+            dgvQris.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgvQris.RowTemplate.MinimumHeight = 44;
+            dgvQris.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+            dgvQris.SizeChanged += (_, __) => AdjustQrisRowHeights();
         }
 
         public void LoadQrisTransactions(string keyword = "")
@@ -161,7 +169,25 @@ namespace dekstop
             }
 
             BuildPaginationButtons(totalPages);
+            AdjustQrisRowHeights();
             dgvQris.Refresh();
+        }
+
+        private void AdjustQrisRowHeights()
+        {
+            if (dgvQris.Rows.Count == 0 || !dgvQris.Columns.Contains("ITEM / PRODUK")) return;
+            int colWidth = Math.Max(120, dgvQris.Columns["ITEM / PRODUK"].Width - 10);
+            Font cellFont = dgvQris.DefaultCellStyle.Font ?? dgvQris.Font;
+            foreach (DataGridViewRow row in dgvQris.Rows)
+            {
+                string text = row.Cells["ITEM / PRODUK"].Value?.ToString() ?? string.Empty;
+                Size sz = TextRenderer.MeasureText(
+                    text,
+                    cellFont,
+                    new Size(colWidth, int.MaxValue),
+                    TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl);
+                row.Height = Math.Max(44, sz.Height + 16);
+            }
         }
 
         private void BuildPaginationButtons(int totalPages)
@@ -219,23 +245,23 @@ namespace dekstop
 
             if (colName == "ID TRANSAKSI")
             {
-                e.CellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+                e.CellStyle.Font = BoldCellFont;
                 e.CellStyle.ForeColor = isSelectedRow ? Color.FromArgb(37, 99, 235) : Color.FromArgb(51, 65, 85);
             }
             else if (colName == "NAMA PENGGUNA")
             {
-                e.CellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+                e.CellStyle.Font = BoldCellFont;
                 e.CellStyle.ForeColor = Color.FromArgb(15, 23, 42);
             }
             else if (colName == "NOMINAL (RP)")
             {
-                e.CellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+                e.CellStyle.Font = BoldCellFont;
                 e.CellStyle.ForeColor = Color.FromArgb(15, 23, 42);
             }
             else if (colName == "STATUS")
             {
                 string st = e.Value?.ToString() ?? "";
-                e.CellStyle.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold);
+                e.CellStyle.Font = StatusCellFont;
                 if (st == "Berhasil")
                 {
                     e.CellStyle.BackColor = Color.FromArgb(220, 252, 231);
@@ -254,7 +280,7 @@ namespace dekstop
             }
             else if (colName == "AKSI")
             {
-                e.CellStyle.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+                e.CellStyle.Font = ActionCellFont;
                 e.CellStyle.ForeColor = Color.FromArgb(37, 99, 235);
             }
         }
@@ -293,7 +319,8 @@ namespace dekstop
                 lblBannerTitle.ForeColor = Color.FromArgb(21, 128, 61);
                 lblBannerTitle.Text = "TRANSAKSI BERHASIL (LUNAS)";
                 lblBannerSubtitle.ForeColor = Color.FromArgb(22, 163, 74);
-                lblBannerSubtitle.Text = "Telah diverifikasi oleh Gateway Bank Indonesia / ASPI";
+                string kasirName = string.IsNullOrWhiteSpace(p.KasirNama) ? "Kasir" : p.KasirNama;
+                lblBannerSubtitle.Text = $"Telah diverifikasi oleh {kasirName}";
 
                 lblSettlementVal.ForeColor = Color.FromArgb(21, 128, 61);
                 lblSettlementVal.Text = "Sudah Masuk Rekening Penampung (Batch #441)";
@@ -346,10 +373,25 @@ namespace dekstop
             string emailUser = !string.IsNullOrWhiteSpace(p.UserUsername)
                 ? p.UserUsername.ToLowerInvariant().Replace(" ", ".")
                 : (p.UserNama ?? "pelanggan").ToLowerInvariant().Replace(" ", ".");
-            lblCustEmailVal.Text = $"{emailUser}@arema.id";
 
-            lblProductNameVal.Text = p.JudulRingkas;
-            lblProductSubVal.Text = $"Akses Kamus ({p.EbookStatusAkses})";
+            string productText = string.Join(", ", (p.JudulRingkas ?? "-")
+                .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries));
+            lblProductNameVal.Text = productText;
+            lblProductNameVal.TextAlign = ContentAlignment.TopRight;
+            Size prodSize = TextRenderer.MeasureText(
+                productText,
+                lblProductNameVal.Font,
+                new Size(Math.Max(180, lblProductNameVal.Width), int.MaxValue),
+                TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl);
+            lblProductNameVal.Height = Math.Max(20, prodSize.Height + 4);
+
+            pnlCustSep2.Top = lblProductNameVal.Bottom + 14;
+            lblBillAmountCap.Top = pnlCustSep2.Bottom + 12;
+            lblBillAmountVal.Top = pnlCustSep2.Bottom + 9;
+            lblPaidAmountCap.Top = lblBillAmountCap.Bottom + 13;
+            lblPaidAmountVal.Top = lblBillAmountCap.Bottom + 9;
+            pnlSettlementBox.Top = lblPaidAmountVal.Bottom + 15;
+            grpCustomer.Height = pnlSettlementBox.Bottom + 18;
 
             lblBillAmountVal.Text = DatabaseService.FormatRupiah(p.TransaksiGrandtotal);
             lblPaidAmountVal.Text = DatabaseService.FormatRupiah(p.PembayaranJumlah);
@@ -370,9 +412,7 @@ namespace dekstop
             lblNoRefVal.Text = "-";
             lblWaktuTrxVal.Text = "-";
             lblCustNameVal.Text = "-";
-            lblCustEmailVal.Text = "-";
             lblProductNameVal.Text = "-";
-            lblProductSubVal.Text = "-";
             lblBillAmountVal.Text = "Rp 0";
             lblPaidAmountVal.Text = "Rp 0";
             lblSettlementVal.Text = "-";

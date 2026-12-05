@@ -171,6 +171,9 @@
     <EmbeddedResource Include="ReceiptsControl.resx">
       <DependentUpon>ReceiptsControl.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="RejectionReasonForm.resx">
+      <DependentUpon>RejectionReasonForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="TransactionControl.resx">
       <DependentUpon>TransactionControl.cs</DependentUpon>
     </EmbeddedResource>

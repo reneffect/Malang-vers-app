@@ -17,8 +17,8 @@ namespace dekstop
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(QRISTransactionControl));
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.pnlKpiContainer = new System.Windows.Forms.Panel();
@@ -56,6 +56,7 @@ namespace dekstop
             this.pnlDialogCard = new System.Windows.Forms.Panel();
             this.pnlDialogBody = new System.Windows.Forms.Panel();
             this.pnlStatusBanner = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblBannerIcon = new System.Windows.Forms.Label();
             this.lblBannerTitle = new System.Windows.Forms.Label();
             this.lblBannerSubtitle = new System.Windows.Forms.Label();
@@ -78,11 +79,9 @@ namespace dekstop
             this.grpCustomer = new System.Windows.Forms.GroupBox();
             this.lblCustCap = new System.Windows.Forms.Label();
             this.lblCustNameVal = new System.Windows.Forms.Label();
-            this.lblCustEmailVal = new System.Windows.Forms.Label();
             this.pnlCustSep1 = new System.Windows.Forms.Panel();
             this.lblProductCap = new System.Windows.Forms.Label();
             this.lblProductNameVal = new System.Windows.Forms.Label();
-            this.lblProductSubVal = new System.Windows.Forms.Label();
             this.pnlCustSep2 = new System.Windows.Forms.Panel();
             this.lblBillAmountCap = new System.Windows.Forms.Label();
             this.lblBillAmountVal = new System.Windows.Forms.Label();
@@ -97,7 +96,6 @@ namespace dekstop
             this.btnCetakStruk = new System.Windows.Forms.Button();
             this.pnlDialogHeader = new System.Windows.Forms.Panel();
             this.lblDialogTitle = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pnlHeader.SuspendLayout();
             this.pnlKpiContainer.SuspendLayout();
             this.pnlCardTotal.SuspendLayout();
@@ -113,12 +111,12 @@ namespace dekstop
             this.pnlDialogCard.SuspendLayout();
             this.pnlDialogBody.SuspendLayout();
             this.pnlStatusBanner.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.grpMerchant.SuspendLayout();
             this.grpCustomer.SuspendLayout();
             this.pnlSettlementBox.SuspendLayout();
             this.pnlDialogFooter.SuspendLayout();
             this.pnlDialogHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -130,7 +128,7 @@ namespace dekstop
             this.pnlHeader.Controls.Add(this.lblSubtitle);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
-            this.pnlHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlHeader.Margin = new System.Windows.Forms.Padding(4);
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Size = new System.Drawing.Size(1653, 108);
             this.pnlHeader.TabIndex = 0;
@@ -143,7 +141,7 @@ namespace dekstop
             this.pnlKpiContainer.Controls.Add(this.pnlCardSuccess);
             this.pnlKpiContainer.Controls.Add(this.pnlCardFailed);
             this.pnlKpiContainer.Location = new System.Drawing.Point(1003, 10);
-            this.pnlKpiContainer.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlKpiContainer.Margin = new System.Windows.Forms.Padding(4);
             this.pnlKpiContainer.Name = "pnlKpiContainer";
             this.pnlKpiContainer.Size = new System.Drawing.Size(629, 91);
             this.pnlKpiContainer.TabIndex = 3;
@@ -156,7 +154,7 @@ namespace dekstop
             this.pnlCardTotal.Controls.Add(this.lblCardTotalVal);
             this.pnlCardTotal.Controls.Add(this.lblCardTotalSub);
             this.pnlCardTotal.Location = new System.Drawing.Point(0, 0);
-            this.pnlCardTotal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCardTotal.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCardTotal.Name = "pnlCardTotal";
             this.pnlCardTotal.Size = new System.Drawing.Size(149, 88);
             this.pnlCardTotal.TabIndex = 0;
@@ -205,7 +203,7 @@ namespace dekstop
             this.pnlCardVolume.Controls.Add(this.lblCardVolumeRp);
             this.pnlCardVolume.Controls.Add(this.lblCardVolumeVal);
             this.pnlCardVolume.Location = new System.Drawing.Point(157, 0);
-            this.pnlCardVolume.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCardVolume.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCardVolume.Name = "pnlCardVolume";
             this.pnlCardVolume.Size = new System.Drawing.Size(189, 88);
             this.pnlCardVolume.TabIndex = 1;
@@ -254,7 +252,7 @@ namespace dekstop
             this.pnlCardSuccess.Controls.Add(this.lblCardSuccessVal);
             this.pnlCardSuccess.Controls.Add(this.lblCardSuccessPct);
             this.pnlCardSuccess.Location = new System.Drawing.Point(355, 0);
-            this.pnlCardSuccess.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCardSuccess.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCardSuccess.Name = "pnlCardSuccess";
             this.pnlCardSuccess.Size = new System.Drawing.Size(133, 88);
             this.pnlCardSuccess.TabIndex = 2;
@@ -302,7 +300,7 @@ namespace dekstop
             this.pnlCardFailed.Controls.Add(this.lblCardFailedTitle);
             this.pnlCardFailed.Controls.Add(this.lblCardFailedVal);
             this.pnlCardFailed.Location = new System.Drawing.Point(496, 0);
-            this.pnlCardFailed.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCardFailed.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCardFailed.Name = "pnlCardFailed";
             this.pnlCardFailed.Size = new System.Drawing.Size(133, 88);
             this.pnlCardFailed.TabIndex = 3;
@@ -376,7 +374,7 @@ namespace dekstop
             this.pnlSearchStrip.Controls.Add(this.pnlSearchSep);
             this.pnlSearchStrip.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlSearchStrip.Location = new System.Drawing.Point(0, 108);
-            this.pnlSearchStrip.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlSearchStrip.Margin = new System.Windows.Forms.Padding(4);
             this.pnlSearchStrip.Name = "pnlSearchStrip";
             this.pnlSearchStrip.Size = new System.Drawing.Size(1653, 56);
             this.pnlSearchStrip.TabIndex = 1;
@@ -387,7 +385,7 @@ namespace dekstop
             this.txtSearch.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtSearch.ForeColor = System.Drawing.Color.Gray;
             this.txtSearch.Location = new System.Drawing.Point(21, 12);
-            this.txtSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtSearch.Margin = new System.Windows.Forms.Padding(4);
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.Size = new System.Drawing.Size(319, 27);
             this.txtSearch.TabIndex = 0;
@@ -404,7 +402,7 @@ namespace dekstop
             this.btnSearch.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.btnSearch.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
             this.btnSearch.Location = new System.Drawing.Point(347, 11);
-            this.btnSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSearch.Margin = new System.Windows.Forms.Padding(4);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(91, 31);
             this.btnSearch.TabIndex = 1;
@@ -416,7 +414,7 @@ namespace dekstop
             // 
             this.pnlSearchSep.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.pnlSearchSep.Location = new System.Drawing.Point(453, 11);
-            this.pnlSearchSep.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlSearchSep.Margin = new System.Windows.Forms.Padding(4);
             this.pnlSearchSep.Name = "pnlSearchSep";
             this.pnlSearchSep.Size = new System.Drawing.Size(1, 31);
             this.pnlSearchSep.TabIndex = 2;
@@ -431,7 +429,7 @@ namespace dekstop
             this.tlpMainBody.Controls.Add(this.pnlDialogCard, 1, 0);
             this.tlpMainBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpMainBody.Location = new System.Drawing.Point(0, 164);
-            this.tlpMainBody.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.tlpMainBody.Margin = new System.Windows.Forms.Padding(4);
             this.tlpMainBody.Name = "tlpMainBody";
             this.tlpMainBody.Padding = new System.Windows.Forms.Padding(16, 12, 16, 15);
             this.tlpMainBody.RowCount = 1;
@@ -463,29 +461,29 @@ namespace dekstop
             this.dgvQris.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvQris.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvQris.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvQris.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 7.8F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvQris.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvQris.ColumnHeadersHeight = 36;
             this.dgvQris.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvQris.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(246)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvQris.DefaultCellStyle = dataGridViewCellStyle4;
             this.dgvQris.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvQris.EnableHeadersVisualStyles = false;
             this.dgvQris.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
             this.dgvQris.Location = new System.Drawing.Point(0, 42);
-            this.dgvQris.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvQris.Margin = new System.Windows.Forms.Padding(4);
             this.dgvQris.MultiSelect = false;
             this.dgvQris.Name = "dgvQris";
             this.dgvQris.ReadOnly = true;
@@ -505,7 +503,7 @@ namespace dekstop
             this.pnlPagination.Controls.Add(this.flpPaginationButtons);
             this.pnlPagination.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlPagination.Location = new System.Drawing.Point(0, 685);
-            this.pnlPagination.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlPagination.Margin = new System.Windows.Forms.Padding(4);
             this.pnlPagination.Name = "pnlPagination";
             this.pnlPagination.Size = new System.Drawing.Size(988, 49);
             this.pnlPagination.TabIndex = 2;
@@ -526,7 +524,7 @@ namespace dekstop
             // 
             this.flpPaginationButtons.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.flpPaginationButtons.Location = new System.Drawing.Point(653, 9);
-            this.flpPaginationButtons.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.flpPaginationButtons.Margin = new System.Windows.Forms.Padding(4);
             this.flpPaginationButtons.Name = "flpPaginationButtons";
             this.flpPaginationButtons.Size = new System.Drawing.Size(323, 32);
             this.flpPaginationButtons.TabIndex = 1;
@@ -539,7 +537,7 @@ namespace dekstop
             this.pnlTableHeader.Controls.Add(this.lblSelectedInfo);
             this.pnlTableHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTableHeader.Location = new System.Drawing.Point(0, 0);
-            this.pnlTableHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlTableHeader.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTableHeader.Name = "pnlTableHeader";
             this.pnlTableHeader.Size = new System.Drawing.Size(988, 42);
             this.pnlTableHeader.TabIndex = 0;
@@ -592,7 +590,7 @@ namespace dekstop
             this.pnlDialogBody.Controls.Add(this.grpCustomer);
             this.pnlDialogBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlDialogBody.Location = new System.Drawing.Point(0, 44);
-            this.pnlDialogBody.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlDialogBody.Margin = new System.Windows.Forms.Padding(4);
             this.pnlDialogBody.Name = "pnlDialogBody";
             this.pnlDialogBody.Padding = new System.Windows.Forms.Padding(16, 15, 16, 15);
             this.pnlDialogBody.Size = new System.Drawing.Size(602, 631);
@@ -609,10 +607,20 @@ namespace dekstop
             this.pnlStatusBanner.Controls.Add(this.lblBannerTitle);
             this.pnlStatusBanner.Controls.Add(this.lblBannerSubtitle);
             this.pnlStatusBanner.Location = new System.Drawing.Point(16, 15);
-            this.pnlStatusBanner.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlStatusBanner.Margin = new System.Windows.Forms.Padding(4);
             this.pnlStatusBanner.Name = "pnlStatusBanner";
             this.pnlStatusBanner.Size = new System.Drawing.Size(567, 59);
             this.pnlStatusBanner.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(15, 15);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(29, 32);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 3;
+            this.pictureBox1.TabStop = false;
             // 
             // lblBannerIcon
             // 
@@ -646,9 +654,9 @@ namespace dekstop
             this.lblBannerSubtitle.Location = new System.Drawing.Point(51, 30);
             this.lblBannerSubtitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBannerSubtitle.Name = "lblBannerSubtitle";
-            this.lblBannerSubtitle.Size = new System.Drawing.Size(314, 17);
+            this.lblBannerSubtitle.Size = new System.Drawing.Size(165, 17);
             this.lblBannerSubtitle.TabIndex = 2;
-            this.lblBannerSubtitle.Text = "Telah diverifikasi oleh Gateway Bank Indonesia / ASPI";
+            this.lblBannerSubtitle.Text = "Telah diverifikasi oleh Kasir";
             // 
             // grpMerchant
             // 
@@ -672,9 +680,9 @@ namespace dekstop
             this.grpMerchant.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.grpMerchant.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
             this.grpMerchant.Location = new System.Drawing.Point(16, 86);
-            this.grpMerchant.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpMerchant.Margin = new System.Windows.Forms.Padding(4);
             this.grpMerchant.Name = "grpMerchant";
-            this.grpMerchant.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpMerchant.Padding = new System.Windows.Forms.Padding(4);
             this.grpMerchant.Size = new System.Drawing.Size(568, 244);
             this.grpMerchant.TabIndex = 1;
             this.grpMerchant.TabStop = false;
@@ -808,7 +816,7 @@ namespace dekstop
             this.lblNoRefCap.Location = new System.Drawing.Point(288, 133);
             this.lblNoRefCap.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblNoRefCap.Name = "lblNoRefCap";
-            this.lblNoRefCap.Size = new System.Drawing.Size(90, 17);
+            this.lblNoRefCap.Size = new System.Drawing.Size(99, 17);
             this.lblNoRefCap.TabIndex = 10;
             this.lblNoRefCap.Text = "ID Pembayaran:";
             // 
@@ -830,7 +838,7 @@ namespace dekstop
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlMerchantSep.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
             this.pnlMerchantSep.Location = new System.Drawing.Point(16, 185);
-            this.pnlMerchantSep.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlMerchantSep.Margin = new System.Windows.Forms.Padding(4);
             this.pnlMerchantSep.Name = "pnlMerchantSep";
             this.pnlMerchantSep.Size = new System.Drawing.Size(536, 1);
             this.pnlMerchantSep.TabIndex = 12;
@@ -865,11 +873,9 @@ namespace dekstop
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpCustomer.Controls.Add(this.lblCustCap);
             this.grpCustomer.Controls.Add(this.lblCustNameVal);
-            this.grpCustomer.Controls.Add(this.lblCustEmailVal);
             this.grpCustomer.Controls.Add(this.pnlCustSep1);
             this.grpCustomer.Controls.Add(this.lblProductCap);
             this.grpCustomer.Controls.Add(this.lblProductNameVal);
-            this.grpCustomer.Controls.Add(this.lblProductSubVal);
             this.grpCustomer.Controls.Add(this.pnlCustSep2);
             this.grpCustomer.Controls.Add(this.lblBillAmountCap);
             this.grpCustomer.Controls.Add(this.lblBillAmountVal);
@@ -879,9 +885,9 @@ namespace dekstop
             this.grpCustomer.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.grpCustomer.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
             this.grpCustomer.Location = new System.Drawing.Point(16, 342);
-            this.grpCustomer.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpCustomer.Margin = new System.Windows.Forms.Padding(4);
             this.grpCustomer.Name = "grpCustomer";
-            this.grpCustomer.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpCustomer.Padding = new System.Windows.Forms.Padding(4);
             this.grpCustomer.Size = new System.Drawing.Size(568, 276);
             this.grpCustomer.TabIndex = 2;
             this.grpCustomer.TabStop = false;
@@ -904,7 +910,7 @@ namespace dekstop
             this.lblCustNameVal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblCustNameVal.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblCustNameVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.lblCustNameVal.Location = new System.Drawing.Point(214, 27);
+            this.lblCustNameVal.Location = new System.Drawing.Point(214, 30);
             this.lblCustNameVal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCustNameVal.Name = "lblCustNameVal";
             this.lblCustNameVal.Size = new System.Drawing.Size(337, 20);
@@ -912,26 +918,13 @@ namespace dekstop
             this.lblCustNameVal.Text = "Bayu Pratama Wijaya";
             this.lblCustNameVal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // lblCustEmailVal
-            // 
-            this.lblCustEmailVal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblCustEmailVal.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblCustEmailVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblCustEmailVal.Location = new System.Drawing.Point(214, 48);
-            this.lblCustEmailVal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblCustEmailVal.Name = "lblCustEmailVal";
-            this.lblCustEmailVal.Size = new System.Drawing.Size(337, 17);
-            this.lblCustEmailVal.TabIndex = 2;
-            this.lblCustEmailVal.Text = "bayu.pratama@arema.id";
-            this.lblCustEmailVal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
             // pnlCustSep1
             // 
             this.pnlCustSep1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlCustSep1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
             this.pnlCustSep1.Location = new System.Drawing.Point(16, 74);
-            this.pnlCustSep1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCustSep1.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCustSep1.Name = "pnlCustSep1";
             this.pnlCustSep1.Size = new System.Drawing.Size(536, 1);
             this.pnlCustSep1.TabIndex = 3;
@@ -961,26 +954,13 @@ namespace dekstop
             this.lblProductNameVal.Text = "Paket Singo Edan Premium";
             this.lblProductNameVal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // lblProductSubVal
-            // 
-            this.lblProductSubVal.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblProductSubVal.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.lblProductSubVal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblProductSubVal.Location = new System.Drawing.Point(174, 105);
-            this.lblProductSubVal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblProductSubVal.Name = "lblProductSubVal";
-            this.lblProductSubVal.Size = new System.Drawing.Size(377, 17);
-            this.lblProductSubVal.TabIndex = 6;
-            this.lblProductSubVal.Text = "Akses Kamus 12 Bulan Penuh";
-            this.lblProductSubVal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
             // pnlCustSep2
             // 
             this.pnlCustSep2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlCustSep2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
             this.pnlCustSep2.Location = new System.Drawing.Point(16, 130);
-            this.pnlCustSep2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCustSep2.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCustSep2.Name = "pnlCustSep2";
             this.pnlCustSep2.Size = new System.Drawing.Size(536, 1);
             this.pnlCustSep2.TabIndex = 7;
@@ -1044,7 +1024,7 @@ namespace dekstop
             this.pnlSettlementBox.Controls.Add(this.lblSettlementCap);
             this.pnlSettlementBox.Controls.Add(this.lblSettlementVal);
             this.pnlSettlementBox.Location = new System.Drawing.Point(16, 212);
-            this.pnlSettlementBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlSettlementBox.Margin = new System.Windows.Forms.Padding(4);
             this.pnlSettlementBox.Name = "pnlSettlementBox";
             this.pnlSettlementBox.Size = new System.Drawing.Size(535, 41);
             this.pnlSettlementBox.TabIndex = 12;
@@ -1082,7 +1062,7 @@ namespace dekstop
             this.pnlDialogFooter.Controls.Add(this.btnCetakStruk);
             this.pnlDialogFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlDialogFooter.Location = new System.Drawing.Point(0, 675);
-            this.pnlDialogFooter.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlDialogFooter.Margin = new System.Windows.Forms.Padding(4);
             this.pnlDialogFooter.Name = "pnlDialogFooter";
             this.pnlDialogFooter.Size = new System.Drawing.Size(602, 59);
             this.pnlDialogFooter.TabIndex = 2;
@@ -1097,7 +1077,7 @@ namespace dekstop
             this.btnVerifikasi.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.btnVerifikasi.ForeColor = System.Drawing.Color.White;
             this.btnVerifikasi.Location = new System.Drawing.Point(177, 11);
-            this.btnVerifikasi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnVerifikasi.Margin = new System.Windows.Forms.Padding(4);
             this.btnVerifikasi.Name = "btnVerifikasi";
             this.btnVerifikasi.Size = new System.Drawing.Size(115, 37);
             this.btnVerifikasi.TabIndex = 0;
@@ -1116,7 +1096,7 @@ namespace dekstop
             this.btnTutup.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.btnTutup.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
             this.btnTutup.Location = new System.Drawing.Point(300, 11);
-            this.btnTutup.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnTutup.Margin = new System.Windows.Forms.Padding(4);
             this.btnTutup.Name = "btnTutup";
             this.btnTutup.Size = new System.Drawing.Size(85, 37);
             this.btnTutup.TabIndex = 1;
@@ -1134,7 +1114,7 @@ namespace dekstop
             this.btnCetakStruk.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.btnCetakStruk.ForeColor = System.Drawing.Color.White;
             this.btnCetakStruk.Location = new System.Drawing.Point(393, 11);
-            this.btnCetakStruk.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnCetakStruk.Margin = new System.Windows.Forms.Padding(4);
             this.btnCetakStruk.Name = "btnCetakStruk";
             this.btnCetakStruk.Size = new System.Drawing.Size(193, 37);
             this.btnCetakStruk.TabIndex = 2;
@@ -1148,7 +1128,7 @@ namespace dekstop
             this.pnlDialogHeader.Controls.Add(this.lblDialogTitle);
             this.pnlDialogHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlDialogHeader.Location = new System.Drawing.Point(0, 0);
-            this.pnlDialogHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlDialogHeader.Margin = new System.Windows.Forms.Padding(4);
             this.pnlDialogHeader.Name = "pnlDialogHeader";
             this.pnlDialogHeader.Size = new System.Drawing.Size(602, 44);
             this.pnlDialogHeader.TabIndex = 0;
@@ -1165,16 +1145,6 @@ namespace dekstop
             this.lblDialogTitle.TabIndex = 0;
             this.lblDialogTitle.Text = "Dialog: [Detail Transaksi & Struk QRIS - TRX-2025-0891]";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(15, 15);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(29, 32);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 3;
-            this.pictureBox1.TabStop = false;
-            // 
             // QRISTransactionControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -1183,7 +1153,7 @@ namespace dekstop
             this.Controls.Add(this.tlpMainBody);
             this.Controls.Add(this.pnlSearchStrip);
             this.Controls.Add(this.pnlHeader);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "QRISTransactionControl";
             this.Size = new System.Drawing.Size(1653, 935);
             this.pnlHeader.ResumeLayout(false);
@@ -1210,6 +1180,7 @@ namespace dekstop
             this.pnlDialogBody.ResumeLayout(false);
             this.pnlStatusBanner.ResumeLayout(false);
             this.pnlStatusBanner.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.grpMerchant.ResumeLayout(false);
             this.grpMerchant.PerformLayout();
             this.grpCustomer.ResumeLayout(false);
@@ -1219,7 +1190,6 @@ namespace dekstop
             this.pnlDialogFooter.ResumeLayout(false);
             this.pnlDialogHeader.ResumeLayout(false);
             this.pnlDialogHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1286,11 +1256,9 @@ namespace dekstop
         private System.Windows.Forms.GroupBox grpCustomer;
         private System.Windows.Forms.Label lblCustCap;
         private System.Windows.Forms.Label lblCustNameVal;
-        private System.Windows.Forms.Label lblCustEmailVal;
         private System.Windows.Forms.Panel pnlCustSep1;
         private System.Windows.Forms.Label lblProductCap;
         private System.Windows.Forms.Label lblProductNameVal;
-        private System.Windows.Forms.Label lblProductSubVal;
         private System.Windows.Forms.Panel pnlCustSep2;
         private System.Windows.Forms.Label lblBillAmountCap;
         private System.Windows.Forms.Label lblBillAmountVal;

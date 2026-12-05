@@ -149,8 +149,8 @@ namespace dekstop
 
             try
             {
-                var qrisList = DatabaseService.GetPayments("", "QRIS");
-                badgeQrisLabel.Text = qrisList.Count.ToString();
+                int qrisCount = DatabaseService.GetQrisPaymentCount();
+                badgeQrisLabel.Text = qrisCount.ToString();
             }
             catch
             {

@@ -73,6 +73,7 @@ namespace dekstop
         public string UserId { get; set; }
         public string PelangganId { get; set; }
         public string UserNama { get; set; }
+        public string PelangganNoWhatsapp { get; set; }
         public string DiskonId { get; set; }
         public DateTime TransaksiTanggal { get; set; }
         public decimal TransaksiTotal { get; set; }
@@ -113,6 +114,7 @@ namespace dekstop
     {
         public string PembayaranId { get; set; }
         public string TransaksiId { get; set; }
+        public string KasirNama { get; set; }
         public string UserNama { get; set; }
         public string UserUsername { get; set; }
         public DateTime TransaksiTanggal { get; set; }
@@ -310,7 +312,7 @@ namespace dekstop
             var list=new List<DiskonModel>();
             const string sql=@"SELECT diskon_id,diskon_jenis,diskon_nilai,diskon_minimal_transaksi,diskon_mulai_berlaku,diskon_masa_berlaku,diskon_aktif,diskon_catatan
                 FROM dbo.diskon WHERE (@kw='' OR diskon_id LIKE @likeKw OR diskon_jenis LIKE @likeKw OR ISNULL(diskon_catatan,'') LIKE @likeKw)
-                ORDER BY diskon_masa_berlaku DESC";
+                ORDER BY diskon_masa_berlaku ASC";
             using(SqlConnection conn=GetConnection()) using(SqlCommand cmd=new SqlCommand(sql,conn)) {
                 string kw=(keyword??string.Empty).Trim(); cmd.Parameters.Add("@kw",SqlDbType.VarChar,100).Value=kw; cmd.Parameters.Add("@likeKw",SqlDbType.VarChar,110).Value="%"+kw+"%";
                 conn.Open(); using(SqlDataReader r=cmd.ExecuteReader()) while(r.Read()) list.Add(new DiskonModel {
@@ -504,6 +506,7 @@ namespace dekstop
                     t.[transaksi_id],
                     t.[user_id],
                     c.[pelanggan_nama] AS [user_nama],
+                    ISNULL(c.[pelanggan_no_whatsapp], '') AS [pelanggan_no_whatsapp],
                     t.[diskon_id],
                     t.[transaksi_tanggal],
                     t.[transaksi_total],
@@ -541,7 +544,7 @@ namespace dekstop
                     WHERE tdX.[transaksi_id] = t.[transaksi_id] AND eX.[ebook_judul] LIKE @likeKw
                 ))
                 AND (@st = 'Semua Status' OR t.[transaksi_status] = @st)
-                ORDER BY t.[transaksi_tanggal] DESC";
+                ORDER BY t.[transaksi_tanggal] ASC, t.[transaksi_id] ASC";
 
             using (SqlConnection conn = GetConnection())
             using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -561,6 +564,7 @@ namespace dekstop
                             TransaksiId = r["transaksi_id"].ToString(),
                             UserId = r["user_id"].ToString(),
                             UserNama = r["user_nama"].ToString(),
+                            PelangganNoWhatsapp = r["pelanggan_no_whatsapp"].ToString(),
                             DiskonId = r["diskon_id"] == DBNull.Value ? null : r["diskon_id"].ToString(),
                             TransaksiTanggal = Convert.ToDateTime(r["transaksi_tanggal"]),
                             TransaksiTotal = Convert.ToDecimal(r["transaksi_total"]),
@@ -674,6 +678,16 @@ namespace dekstop
             }
         }
 
+        public static int GetQrisPaymentCount()
+        {
+            using (SqlConnection conn = GetConnection())
+            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM [pembayaran] WHERE [pembayaran_metode] = 'QRIS'", conn))
+            {
+                conn.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+        }
+
         public static List<PembayaranModel> GetPayments(string keyword = "", string methodFilter = "")
         {
             var list = new List<PembayaranModel>();
@@ -681,24 +695,19 @@ namespace dekstop
                 SELECT
                     p.[pembayaran_id],
                     p.[transaksi_id],
+                    ISNULL(u.[user_nama], 'Kasir') AS [kasir_nama],
                     c.[pelanggan_nama] AS [user_nama],
-                    CAST('' AS varchar(50)) AS [user_username],
                     t.[transaksi_tanggal],
                     t.[transaksi_grandtotal],
                     t.[transaksi_status],
                     p.[pembayaran_metode],
                     p.[pembayaran_tanggal],
-                    CASE
-                        WHEN t.[transaksi_status] = 'Success' THEN 'Verified'
-                        WHEN t.[transaksi_status] = 'Canceled' THEN 'Rejected'
-                        ELSE 'Pending'
-                    END AS [pembayaran_status],
-                    ISNULL(p.[pembayaran_alasan_penolakan], '') AS [pembayaran_alasan_penolakan]
+                    p.[pembayaran_alasan_penolakan]
                 FROM [pembayaran] p
                 INNER JOIN [transaksi] t ON t.[transaksi_id] = p.[transaksi_id]
                 INNER JOIN [pelanggan] c ON c.[pelanggan_id] = t.[pelanggan_id]
-                WHERE (@method = '' OR p.[pembayaran_metode] = @method)
-                ORDER BY ISNULL(p.[pembayaran_tanggal], t.[transaksi_tanggal]) DESC, p.[pembayaran_id] DESC";
+                LEFT JOIN [users] u ON u.[user_id] = t.[user_id]
+                WHERE (@method = '' OR p.[pembayaran_metode] = @method)";
 
             const string detailSql = @"
                 SELECT td.[transaksi_id], e.[ebook_id], e.[ebook_status_akses], e.[ebook_judul]
@@ -753,12 +762,18 @@ namespace dekstop
                                 ? string.Join("\n", titles)
                                 : "-";
 
+                            string trxStatus = r["transaksi_status"].ToString();
+                            string payStatus = trxStatus.Equals("Success", StringComparison.OrdinalIgnoreCase) ? "Verified"
+                                : trxStatus.Equals("Canceled", StringComparison.OrdinalIgnoreCase) ? "Rejected"
+                                : "Pending";
+
                             var model = new PembayaranModel
                             {
                                 PembayaranId = r["pembayaran_id"].ToString(),
                                 TransaksiId = trxId,
+                                KasirNama = r["kasir_nama"].ToString(),
                                 UserNama = r["user_nama"].ToString(),
-                                UserUsername = r["user_username"] == DBNull.Value ? string.Empty : r["user_username"].ToString(),
+                                UserUsername = string.Empty,
                                 TransaksiTanggal = Convert.ToDateTime(r["transaksi_tanggal"]),
                                 JudulRingkas = judulRingkas,
                                 EbookId = ebookId,
@@ -767,9 +782,9 @@ namespace dekstop
                                 PembayaranTanggal = r["pembayaran_tanggal"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(r["pembayaran_tanggal"]),
                                 PembayaranJumlah = Convert.ToDecimal(r["transaksi_grandtotal"]),
                                 TransaksiGrandtotal = Convert.ToDecimal(r["transaksi_grandtotal"]),
-                                PembayaranStatus = r["pembayaran_status"].ToString(),
-                                PembayaranAlasanPenolakan = r["pembayaran_alasan_penolakan"].ToString(),
-                                TransaksiStatus = r["transaksi_status"].ToString()
+                                PembayaranStatus = payStatus,
+                                PembayaranAlasanPenolakan = r["pembayaran_alasan_penolakan"] == DBNull.Value ? string.Empty : r["pembayaran_alasan_penolakan"].ToString(),
+                                TransaksiStatus = trxStatus
                             };
 
                             if (string.IsNullOrEmpty(kw) ||
@@ -784,7 +799,10 @@ namespace dekstop
                     }
                 }
             }
-            return list;
+            return list
+                .OrderBy(x => x.PembayaranTanggal ?? x.TransaksiTanggal)
+                .ThenBy(x => x.PembayaranId, StringComparer.OrdinalIgnoreCase)
+                .ToList();
         }
 
         public static void VerifyPayment(string pembayaranId, string transaksiId, bool approve, string rejectionReason = "")
